@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <!-- Setter di -->
+    <bean id="studentbean" class="setterdi.Student">
+    <property name="id" value="31065"></property>
+    <property name="name" value="rajesh"></property>
+    <property name="dept" value="CSE"></property>
+    <property name="cgpa" value="8.7"></property>
+    <property name="isgrad" value="false"></property>
+    <property name="contact" value="992y26626"></property>
+    <property name="certifications">
+    <list>
+    <value>AWS CP</value>
+    <value>REDHAT EX183</value>
+    </list>
+    </property>
+    
+    </bean>
+    <!-- Constructor di -->
+    <bean id="facultybean" class="constructordi.Faculty">
+    <constructor-arg value="31065"></constructor-arg>
+    <constructor-arg value="balu"></constructor-arg>
+    <constructor-arg value="MALE"></constructor-arg>
+    <constructor-arg value="21"></constructor-arg>
+    <constructor-arg value="100000.00"></constructor-arg>
+    <constructor-arg value="98989786676"></constructor-arg>
+    </bean>
+    <bean id="carbean" class="interfacedi.Car"></bean>
+    <bean id ="bikebean" class="interfacedi.Bike"></bean>
+    <bean id="travellerbean" class="interfacedi.Traveller">
+    <property name="vehicle" ref="carbean"></property>
+      
+    </bean>
+    
+    
+    <bean id="empbean" class="autowiring.Employee">
+    <property name="id" value="31065"></property>
+    <property name="name" value="balu"></property>
+    <property name="salary" value="100000.00"></property>
+    <property name="contact" value="9898786767"></property>
+    <property name="address" ref="addbean"></property>
+    </bean>
+    
+     
+    
+    
+    
+    
+    <bean id="addbean" class="autowiring.Address">
+    <property name="street" value="gandhi nagar"></property>
+    <property name="city" value="guntur"></property>
+    <property name="district" value="guntur"></property>
+    <property name="state" value="ap"></property>
+    <property name="pincode" value="522002"></property>
+    </bean>
+    
+    
+</beans>
